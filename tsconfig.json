@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./apps/api-gateway" },
+    { "path": "./apps/auth-service" },
+    { "path": "./apps/user"},
+    { "path": "./apps/match"},
+    { "path": "./apps/chat"},
+    { "path": "./apps/recommendation"},
+    { "path": "./apps/notification"},
+    { "path": "./libs/common" },
+    { "path": "./libs/dto" },
+    { "path": "./libs/entities" }
+  ]
+}

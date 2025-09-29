@@ -1,0 +1,88 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserProfile {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  bio: String
+  age: Float!
+  gender: String!
+  lat: Float!
+  lng: Float!
+}
+
+type Preferences {
+  id: ID!
+  minAge: Float
+  maxAge: Float
+  maxDistanceKm: Float
+  gender: String
+}
+
+type Photo {
+  id: ID!
+  url: String!
+  isPrimary: Boolean!
+}
+
+type User {
+  id: ID!
+  email: String!
+  firstName: String!
+  lastName: String!
+  profile: UserProfile!
+  preferences: Preferences!
+  photos: [Photo!]
+}
+
+type Tokens {
+  access_token: String!
+  refresh_token: String
+}
+
+type Query {
+  healthCheck: String!
+}
+
+type Mutation {
+  register(data: RegisterInput!): RegisterResult!
+  login(data: LoginInput!): LoginResult!
+}
+
+union RegisterResult = RegisterResponse | RegisterFailed
+
+type RegisterResponse {
+  success: Boolean!
+  message: String!
+  user: User
+}
+
+type RegisterFailed {
+  message: String!
+  status: Float!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  firstName: String!
+  lastName: String!
+}
+
+union LoginResult = LoginResponse | AuthFailed
+
+type LoginResponse {
+  tokens: Tokens
+}
+
+type AuthFailed {
+  message: String!
+  status: Float!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
